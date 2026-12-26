@@ -11,7 +11,6 @@ const { requireAdmin } = require('../middleware/role');
  *   description: Pengelolaan data film CineScope
  */
 
-// Semua endpoint movies membutuhkan JWT.
 router.use(verifyJWT);
 
 /**
@@ -19,7 +18,7 @@ router.use(verifyJWT);
  * /movies:
  *   get:
  *     summary: Mendapatkan daftar film
- *     description: Menampilkan daftar film dengan urutan rating tertinggi. Mendukung pencarian judul, filter genre, dan pagination.
+ *     description: Menampilkan film berdasarkan rating tertinggi dengan fitur pencarian, filter genre, dan pagination.
  *     tags: [Movies]
  *     security:
  *       - bearerAuth: []
@@ -102,21 +101,34 @@ router.get('/:id', movie.detail);
  *               - sinopsis
  *               - tahun_rilis
  *               - rating
+ *               - poster_url
  *               - genre_id
  *             properties:
  *               judul:
  *                 type: string
+ *                 maxLength: 255
+ *                 example: Interstellar
  *               sinopsis:
  *                 type: string
+ *                 example: Film fiksi ilmiah tentang perjalanan antarbintang.
  *               tahun_rilis:
  *                 type: integer
+ *                 minimum: 1888
+ *                 maximum: 2100
+ *                 example: 2014
  *               rating:
  *                 type: number
+ *                 minimum: 0
+ *                 maximum: 10
+ *                 example: 8.7
  *               poster_url:
  *                 type: string
- *                 nullable: true
+ *                 format: uri
+ *                 example: https://example.com/poster.jpg
  *               genre_id:
  *                 type: integer
+ *                 minimum: 1
+ *                 example: 1
  *     responses:
  *       201:
  *         description: Film berhasil ditambahkan.
@@ -146,7 +158,7 @@ router.post('/', requireAdmin, movie.create);
  *         required: true
  *         schema:
  *           type: integer
- *         description: ID film.
+ *         description: ID film yang akan diperbarui.
  *     requestBody:
  *       required: true
  *       content:
@@ -158,21 +170,34 @@ router.post('/', requireAdmin, movie.create);
  *               - sinopsis
  *               - tahun_rilis
  *               - rating
+ *               - poster_url
  *               - genre_id
  *             properties:
  *               judul:
  *                 type: string
+ *                 maxLength: 255
+ *                 example: Interstellar
  *               sinopsis:
  *                 type: string
+ *                 example: Film fiksi ilmiah tentang perjalanan antarbintang.
  *               tahun_rilis:
  *                 type: integer
+ *                 minimum: 1888
+ *                 maximum: 2100
+ *                 example: 2014
  *               rating:
  *                 type: number
+ *                 minimum: 0
+ *                 maximum: 10
+ *                 example: 8.7
  *               poster_url:
  *                 type: string
- *                 nullable: true
+ *                 format: uri
+ *                 example: https://example.com/poster.jpg
  *               genre_id:
  *                 type: integer
+ *                 minimum: 1
+ *                 example: 1
  *     responses:
  *       200:
  *         description: Film berhasil diperbarui.
@@ -202,7 +227,7 @@ router.put('/:id', requireAdmin, movie.update);
  *         required: true
  *         schema:
  *           type: integer
- *         description: ID film.
+ *         description: ID film yang akan dihapus.
  *     responses:
  *       200:
  *         description: Film berhasil dihapus.
