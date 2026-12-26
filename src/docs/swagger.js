@@ -9,3 +9,9 @@ const options = {
       description:
         'Dokumentasi REST API untuk aplikasi CineScope.'
     },
+     servers: [
+      {
+        url: 'http://localhost:4000',
+        description: 'Development Server'
+      }
+    ],
