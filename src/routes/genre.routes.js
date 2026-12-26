@@ -56,6 +56,7 @@ router.get('/', genre.list);
  *             properties:
  *               nama:
  *                 type: string
+ *                 maxLength: 50
  *                 example: Action
  *     responses:
  *       201:
@@ -98,6 +99,7 @@ router.post('/', requireAdmin, genre.create);
  *             properties:
  *               nama:
  *                 type: string
+ *                 maxLength: 50
  *                 example: Adventure
  *     responses:
  *       200:
