@@ -13,7 +13,11 @@ app.use(cors());
 app.use(express.json({ limit: '1mb' }));
 
 // Swagger Documentation
-app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+app.use(
+  '/api-docs',
+  swaggerUi.serveFiles(swaggerSpec),
+  swaggerUi.setup(swaggerSpec)
+);
 
 // Health Check
 app.get('/api/health', (req, res) =>
